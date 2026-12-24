@@ -1,36 +1,66 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Lancaster Carving website
 
-## Getting Started
+Portfolio website for a wood carver, Lancaster Carving Limited. It shows finished carvings, projects, the carving process and services, and has shop, blog, commission and contact pages.
 
-First, run the development server:
+## Built with
+
+- Next.js 15 (App Router) and React 18
+- TypeScript
+- Tailwind CSS 4
+- Framer Motion, GSAP and Lenis for animation and scrolling
+- Three.js with React Three Fiber
+- Jest and Playwright for tests
+
+## Run it locally
+
+Node 20 and [Git LFS](https://git-lfs.com) are required. Many of the photos are stored in Git LFS, so run `git lfs pull` after cloning if images are missing.
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The site opens at http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Other commands:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | What it does |
+| --- | --- |
+| `npm run build` | Production build. Also regenerates `public/curated-manifest.json` |
+| `npm run lint` | ESLint |
+| `npm test` | Jest tests |
+| `npm run analyze` | Build with the bundle analyzer |
 
-## Learn More
+## Environment variables
 
-To learn more about Next.js, take a look at the following resources:
+None are needed for local development. Set these to change how the site is built:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `GITHUB_PAGES=true`: static export under a repository subpath
+- `GITHUB_REPOSITORY`: supplies the repository name for that subpath
+- `CUSTOM_DOMAIN=true`: static export for a custom domain
+- `ANALYZE=true`: turns on the bundle analyzer
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+`NEXT_PUBLIC_BASE_PATH` is set by `next.config.mjs` and should not be set by hand.
 
-## Deploy on Vercel
+## Project layout
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `src/app`: pages and API routes
+- `src/components`: interface components
+- `src/lib`: site content, project data and helpers
+- `public`: images and other static files
+- `tests`: Jest and Playwright tests
+- `.github/workflows`: deployment and test workflows
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deployment
+
+`deploy.yml` builds a static export for the custom domain and publishes it to the `gh-pages` branch. `deploy-gh-pages.yml` builds one for the repository subpath and publishes it through GitHub Pages. `qa.yml` runs the linter, type check, tests and a build.
+
+## Known limitations
+
+- The form on the contact page is not connected to anything yet, so submitting it does not send a message.
+- The shop basket is held in page state only.
+- API routes do not run on a static host such as GitHub Pages.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).
